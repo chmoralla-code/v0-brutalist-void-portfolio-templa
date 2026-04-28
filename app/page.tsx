@@ -7,19 +7,36 @@ import { Footer } from "@/components/footer"
 import { CustomCursor } from "@/components/custom-cursor"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { SectionBlend } from "@/components/section-blend"
+import {
+  getHeroContent,
+  getAboutContent,
+  getProjects,
+  getTechItems,
+  getFooterContent,
+  getNavLinks,
+} from "@/lib/data"
 
-export default function Home() {
+export default async function Home() {
+  const [heroContent, aboutData, projects, techItems, footerData, navLinks] = await Promise.all([
+    getHeroContent(),
+    getAboutContent(),
+    getProjects(),
+    getTechItems(),
+    getFooterContent(),
+    getNavLinks(),
+  ])
+
   return (
     <SmoothScroll>
       <CustomCursor />
-      <Navbar />
+      <Navbar links={navLinks} />
       <main>
-        <Hero />
+        <Hero content={heroContent} />
         <SectionBlend />
-        <About />
-        <Works />
-        <TechMarquee />
-        <Footer />
+        <About content={aboutData.content} statements={aboutData.statements} />
+        <Works projects={projects} />
+        <TechMarquee items={techItems} />
+        <Footer content={footerData.content} socialLinks={footerData.socialLinks} />
       </main>
     </SmoothScroll>
   )

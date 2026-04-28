@@ -4,7 +4,20 @@ import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { SentientSphere } from "./sentient-sphere"
 
-export function Hero() {
+interface HeroContent {
+  title: string
+  subtitle: string
+  description: string
+  cta_text: string
+  cta_link: string
+  scroll_text: string
+}
+
+interface HeroProps {
+  content: HeroContent | null
+}
+
+export function Hero({ content }: HeroProps) {
   const containerRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -13,6 +26,17 @@ export function Hero() {
 
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
+
+  // Default values if no content
+  const title = content?.title || "VOID"
+  const subtitle = content?.subtitle || "Digital Architect & Creative Developer"
+  const ctaText = content?.cta_text || "Initialize"
+  const scrollText = content?.scroll_text || "Scroll"
+
+  // Split title for display
+  const titleParts = title.split(" ")
+  const firstWord = titleParts[0] || "SYSTEM"
+  const secondWord = titleParts[1] || "ARCHITECT"
 
   return (
     <section ref={containerRef} className="relative h-screen w-full overflow-hidden bg-[#050505]">
@@ -31,9 +55,9 @@ export function Hero() {
         >
           <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">01 — DISCIPLINE</p>
           <h2 className="font-sans text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-balance">
-            SYSTEM
+            {firstWord}
             <br />
-            <span className="italic">ARCHITECT</span>
+            <span className="italic">{secondWord}</span>
           </h2>
         </motion.div>
 
@@ -50,7 +74,7 @@ export function Hero() {
             whileTap={{ scale: 0.95 }}
             className="relative px-8 py-4 border border-white/20 rounded-full font-mono text-sm tracking-widest uppercase bg-transparent backdrop-blur-sm hover:bg-white hover:text-black transition-colors duration-500"
           >
-            Initialize
+            {ctaText}
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#2563eb] rounded-full animate-pulse" />
           </motion.button>
         </motion.div>
@@ -83,7 +107,7 @@ export function Hero() {
           transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">Scroll</span>
+          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">{scrollText}</span>
           <div className="w-px h-8 bg-gradient-to-b from-white/50 to-transparent" />
         </motion.div>
       </motion.div>

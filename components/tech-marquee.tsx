@@ -2,7 +2,17 @@
 
 import { motion } from "framer-motion"
 
-const techItems = [
+interface TechItem {
+  id: string
+  name: string
+  icon_name: string
+}
+
+interface TechMarqueeProps {
+  items: TechItem[]
+}
+
+const defaultTechItems = [
   "NEXT.JS",
   "REACT",
   "TYPESCRIPT",
@@ -68,7 +78,12 @@ function MarqueeRow({ items, direction = "left" }: { items: string[]; direction?
   )
 }
 
-export function TechMarquee() {
+export function TechMarquee({ items }: TechMarqueeProps) {
+  // Use database items or defaults
+  const techItems = items.length > 0 
+    ? items.map(item => item.name.toUpperCase()) 
+    : defaultTechItems
+
   return (
     <section className="relative py-24 overflow-hidden md:py-32">
       {/* Section Header */}

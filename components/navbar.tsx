@@ -3,15 +3,28 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Works", href: "#works" },
-  { label: "Contact", href: "#contact" },
+interface NavLink {
+  id: string
+  label: string
+  href: string
+}
+
+interface NavbarProps {
+  links: NavLink[]
+}
+
+const defaultNavLinks = [
+  { id: "1", label: "About", href: "#about" },
+  { id: "2", label: "Works", href: "#works" },
+  { id: "3", label: "Contact", href: "#contact" },
 ]
 
-export function Navbar() {
+export function Navbar({ links }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  // Use database links or defaults
+  const navLinks = links.length > 0 ? links : defaultNavLinks
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,9 +36,13 @@ export function Navbar() {
 
   const scrollToSection = (href: string) => {
     setIsMenuOpen(false)
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
+    if (href.startsWith("#")) {
+      const element = document.querySelector(href)
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" })
+      }
+    } else {
+      window.location.href = href
     }
   }
 
@@ -56,7 +73,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
             {navLinks.map((link, index) => (
-              <li key={link.label}>
+              <li key={link.id}>
                 <button
                   onClick={() => scrollToSection(link.href)}
                   className="group relative font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300"
@@ -113,7 +130,7 @@ export function Navbar() {
             <nav className="flex flex-col items-center justify-center h-full gap-8">
               {navLinks.map((link, index) => (
                 <motion.button
-                  key={link.label}
+                  key={link.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 20 }}

@@ -4,7 +4,25 @@ import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 
-export function Footer() {
+interface FooterContent {
+  tagline: string
+  email: string
+  copyright_text: string
+}
+
+interface SocialLink {
+  id: string
+  platform: string
+  url: string
+  icon_name: string
+}
+
+interface FooterProps {
+  content: FooterContent | null
+  socialLinks: SocialLink[]
+}
+
+export function Footer({ content, socialLinks }: FooterProps) {
   const [time, setTime] = useState("")
   const [isHovered, setIsHovered] = useState(false)
 
@@ -23,11 +41,23 @@ export function Footer() {
     return () => clearInterval(interval)
   }, [])
 
+  const email = content?.email || "hello@example.com"
+  const copyrightText = content?.copyright_text || "All rights reserved."
+
+  // Use database social links or defaults
+  const displayLinks = socialLinks.length > 0 
+    ? socialLinks 
+    : [
+        { id: "1", platform: "LinkedIn", url: "#", icon_name: "linkedin" },
+        { id: "2", platform: "GitHub", url: "#", icon_name: "github" },
+        { id: "3", platform: "Twitter", url: "#", icon_name: "twitter" },
+      ]
+
   return (
-    <footer className="relative">
+    <footer id="contact" className="relative">
       {/* Main CTA */}
       <motion.a
-        href="mailto:hello@example.com"
+        href={`mailto:${email}`}
         data-cursor-hover
         className="relative block overflow-hidden"
         onMouseEnter={() => setIsHovered(true)}
@@ -51,7 +81,7 @@ export function Footer() {
               }}
               transition={{ duration: 0.3 }}
             >
-              Let's <span className="italic">Collaborate</span>
+              Let&apos;s <span className="italic">Collaborate</span>
             </motion.h2>
 
             <motion.div
@@ -78,20 +108,24 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex gap-8">
-            {["LinkedIn", "GitHub", "Twitter"].map((link) => (
+            {displayLinks.map((link) => (
               <a
-                key={link}
-                href="#"
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor-hover
                 className="font-mono text-xs tracking-widest text-muted-foreground hover:text-white transition-colors duration-300"
               >
-                {link}
+                {link.platform}
               </a>
             ))}
           </div>
 
           {/* Copyright */}
-          <p className="font-mono text-xs tracking-widest text-muted-foreground">© {new Date().getFullYear()}</p>
+          <p className="font-mono text-xs tracking-widest text-muted-foreground">
+            © {new Date().getFullYear()} {copyrightText}
+          </p>
         </div>
       </div>
     </footer>

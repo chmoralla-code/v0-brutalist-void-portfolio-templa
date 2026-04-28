@@ -5,34 +5,60 @@ import type React from "react"
 import { useState, useRef } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
 
-const projects = [
+interface Project {
+  id: string
+  title: string
+  category: string
+  description: string
+  image_url: string
+  project_url: string
+  year: string
+}
+
+interface WorksProps {
+  projects: Project[]
+}
+
+const defaultProjects = [
   {
+    id: "1",
     title: "Neural Interface",
-    tags: ["Next.js", "OpenAI", "WebGL"],
-    image: "/abstract-neural-network-visualization-dark-theme.jpg",
+    category: "Web Development",
+    description: "",
+    image_url: "/abstract-neural-network-visualization-dark-theme.jpg",
+    project_url: "#",
     year: "2024",
   },
   {
+    id: "2",
     title: "Quantum Dashboard",
-    tags: ["React", "D3.js", "Python"],
-    image: "/futuristic-data-dashboard-dark-minimal.jpg",
+    category: "UI/UX Design",
+    description: "",
+    image_url: "/futuristic-data-dashboard-dark-minimal.jpg",
+    project_url: "#",
     year: "2024",
   },
   {
+    id: "3",
     title: "Synthetic Memory",
-    tags: ["TypeScript", "LangChain", "Vector DB"],
-    image: "/abstract-memory-storage-visualization.jpg",
+    category: "Creative Development",
+    description: "",
+    image_url: "/abstract-memory-storage-visualization.jpg",
+    project_url: "#",
     year: "2023",
   },
   {
+    id: "4",
     title: "Echo Protocol",
-    tags: ["Rust", "WebAssembly", "Audio"],
-    image: "/sound-wave-visualization-dark-theme.jpg",
+    category: "Audio Visualization",
+    description: "",
+    image_url: "/sound-wave-visualization-dark-theme.jpg",
+    project_url: "#",
     year: "2023",
   },
 ]
 
-export function Works() {
+export function Works({ projects }: WorksProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -50,8 +76,11 @@ export function Works() {
     }
   }
 
+  // Use database projects or defaults
+  const displayProjects = projects.length > 0 ? projects : defaultProjects
+
   return (
-    <section className="relative py-32 px-8 md:px-12 md:py-24">
+    <section id="works" className="relative py-32 px-8 md:px-12 md:py-24">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -66,9 +95,9 @@ export function Works() {
 
       {/* Projects List */}
       <div ref={containerRef} onMouseMove={handleMouseMove} className="relative">
-        {projects.map((project, index) => (
+        {displayProjects.map((project, index) => (
           <motion.div
-            key={project.title}
+            key={project.id}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -78,7 +107,7 @@ export function Works() {
             onMouseLeave={() => setHoveredIndex(null)}
           >
             <a
-              href="#"
+              href={project.project_url || "#"}
               data-cursor-hover
               className="group flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
@@ -98,16 +127,11 @@ export function Works() {
                 {project.title}
               </motion.h3>
 
-              {/* Tags */}
+              {/* Category Tag */}
               <div className="flex gap-2 flex-wrap order-2 md:order-none">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[10px] tracking-wider px-3 py-1 border border-white/20 rounded-full text-muted-foreground"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                <span className="font-mono text-[10px] tracking-wider px-3 py-1 border border-white/20 rounded-full text-muted-foreground">
+                  {project.category}
+                </span>
               </div>
             </a>
           </motion.div>
@@ -128,10 +152,10 @@ export function Works() {
           }}
           transition={{ duration: 0.2 }}
         >
-          {hoveredIndex !== null && (
+          {hoveredIndex !== null && displayProjects[hoveredIndex]?.image_url && (
             <motion.img
-              src={projects[hoveredIndex].image}
-              alt={projects[hoveredIndex].title}
+              src={displayProjects[hoveredIndex].image_url}
+              alt={displayProjects[hoveredIndex].title}
               className="w-full h-full object-cover"
               initial={{ scale: 1.2 }}
               animate={{ scale: 1 }}
