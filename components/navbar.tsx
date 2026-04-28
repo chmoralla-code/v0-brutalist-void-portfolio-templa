@@ -2,16 +2,14 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Works", href: "#works" },
-  { label: "Contact", href: "#contact" },
-]
+import { useContent } from "@/hooks/use-content"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { content } = useContent()
+
+  const navLinks = content.navbar?.navLinks || []
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,7 +47,9 @@ export function Navbar() {
             }}
             className="group flex items-center gap-2"
           >
-            <span className="font-mono text-xs tracking-widest text-muted-foreground">PORTFOLIO</span>
+            <span className="font-mono text-xs tracking-widest text-muted-foreground">
+              {(content.navbar?.logo || "PORTFOLIO").toUpperCase()}
+            </span>
             <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:scale-150 transition-transform duration-300" />
           </a>
 
@@ -69,13 +69,20 @@ export function Navbar() {
             ))}
           </ul>
 
-          {/* Status Indicator */}
+          {/* Status Indicator & Admin Link */}
           <div className="hidden md:flex items-center gap-3">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
             </span>
             <span className="font-mono text-xs tracking-wider text-muted-foreground">AVAILABLE FOR WORK</span>
+            <a
+              href="/admin"
+              className="ml-6 text-xs font-mono tracking-widest text-muted-foreground hover:text-accent transition-colors duration-300"
+              title="Admin Dashboard"
+            >
+              [ADMIN]
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
