@@ -98,7 +98,7 @@ export default function AdminDashboard() {
       const response = await fetch("/api/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(content),
+        body: JSON.stringify({ content, message: commitMessage || 'Save content via admin' }),
       })
 
       if (response.ok) {
@@ -137,30 +137,21 @@ export default function AdminDashboard() {
 
     setIsCommitting(true)
     try {
-      const response = await fetch("/api/git/commit", {
+      // Use content endpoint to perform commit via GitHub API
+      const response = await fetch("/api/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: commitMessage,
-          push: shouldPush,
-        }),
+        body: JSON.stringify({ content, message: commitMessage }),
       })
 
       const result = await response.json()
 
       if (response.ok) {
-        toast({
-          title: "Success",
-          description: shouldPush ? "Committed and pushed!" : "Changes committed!",
-        })
+        toast({ title: "Success", description: "Committed and pushed via GitHub API" })
         setCommitMessage("")
         fetchGitStatus()
       } else {
-        toast({
-          title: "Error",
-          description: result.error || "Failed to commit",
-          variant: "destructive",
-        })
+        toast({ title: "Error", description: result.error || "Failed to commit", variant: "destructive" })
       }
     } catch (error) {
       toast({
@@ -272,7 +263,7 @@ export default function AdminDashboard() {
             <div className="flex gap-2 flex-wrap">
               <Button
                 onClick={() => commitAndPush(false)}
-                disabled={isCommitting || !gitStatus?.hasChanges}
+                disabled={isCommitting || !commitMessage.trim()}
                 className="gap-2"
               >
                 <Save className="w-4 h-4" />
@@ -280,7 +271,7 @@ export default function AdminDashboard() {
               </Button>
               <Button
                 onClick={() => commitAndPush(true)}
-                disabled={isCommitting || !gitStatus?.hasChanges}
+                disabled={isCommitting || !commitMessage.trim()}
                 variant="secondary"
                 className="gap-2"
               >
