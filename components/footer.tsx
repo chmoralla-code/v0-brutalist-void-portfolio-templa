@@ -3,12 +3,10 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
-import { useContent } from "@/hooks/use-content"
 
 export function Footer() {
   const [time, setTime] = useState("")
   const [isHovered, setIsHovered] = useState(false)
-  const { content } = useContent()
 
   useEffect(() => {
     const updateTime = () => {
@@ -29,7 +27,7 @@ export function Footer() {
     <footer className="relative">
       {/* Main CTA */}
       <motion.a
-        href={`mailto:${content.footer?.cta?.email || "hello@example.com"}?subject=${encodeURIComponent(content.footer?.cta?.subject || "Let's Work Together")}`}
+        href="mailto:hello@example.com"
         data-cursor-hover
         className="relative block overflow-hidden"
         onMouseEnter={() => setIsHovered(true)}
@@ -53,7 +51,7 @@ export function Footer() {
               }}
               transition={{ duration: 0.3 }}
             >
-              {content.footer?.cta?.text || "Let's"} <span className="italic">{content.footer?.cta?.highlight || "Collaborate"}</span>
+              Let's <span className="italic">Collaborate</span>
             </motion.h2>
 
             <motion.div
@@ -80,14 +78,14 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex gap-8">
-            {(content.footer?.links || []).map((link: any) => (
+            {["LinkedIn", "GitHub", "Twitter"].map((link) => (
               <a
-                key={link.label}
-                href={link.url}
+                key={link}
+                href="#"
                 data-cursor-hover
                 className="font-mono text-xs tracking-widest text-muted-foreground hover:text-white transition-colors duration-300"
               >
-                {link.label}
+                {link}
               </a>
             ))}
           </div>

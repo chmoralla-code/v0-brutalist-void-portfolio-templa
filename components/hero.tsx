@@ -3,11 +3,9 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { SentientSphere } from "./sentient-sphere"
-import { useContent } from "@/hooks/use-content"
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null)
-  const { content } = useContent()
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -31,13 +29,11 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">
-            {content.hero?.topLeft?.label || "01 — DISCIPLINE"}
-          </p>
+          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">01 — DISCIPLINE</p>
           <h2 className="font-sans text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-balance">
-            {content.hero?.topLeft?.title || "SYSTEM"}
+            SYSTEM
             <br />
-            <span className="italic">{content.hero?.topLeft?.subtitle || "ARCHITECT"}</span>
+            <span className="italic">ARCHITECT</span>
           </h2>
         </motion.div>
 
@@ -54,7 +50,7 @@ export function Hero() {
             whileTap={{ scale: 0.95 }}
             className="relative px-8 py-4 border border-white/20 rounded-full font-mono text-sm tracking-widest uppercase bg-transparent backdrop-blur-sm hover:bg-white hover:text-black transition-colors duration-500"
           >
-            {content.hero?.button || "Initialize"}
+            Initialize
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#2563eb] rounded-full animate-pulse" />
           </motion.button>
         </motion.div>
@@ -66,13 +62,11 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="self-end text-right"
         >
-          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">
-            {content.hero?.bottomRight?.label || "02 — CRAFT"}
-          </p>
+          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">02 — CRAFT</p>
           <h2 className="font-sans text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-balance">
-            {content.hero?.bottomRight?.title || "INTERFACE"}
+            INTERFACE
             <br />
-            <span className="italic">{content.hero?.bottomRight?.subtitle || "DESIGNER"}</span>
+            <span className="italic">DESIGNER</span>
           </h2>
         </motion.div>
       </motion.div>

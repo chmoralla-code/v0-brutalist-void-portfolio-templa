@@ -4,14 +4,37 @@ import type React from "react"
 
 import { useState, useRef } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
-import { useContent } from "@/hooks/use-content"
+
+const projects = [
+  {
+    title: "Neural Interface",
+    tags: ["Next.js", "OpenAI", "WebGL"],
+    image: "/abstract-neural-network-visualization-dark-theme.jpg",
+    year: "2024",
+  },
+  {
+    title: "Quantum Dashboard",
+    tags: ["React", "D3.js", "Python"],
+    image: "/futuristic-data-dashboard-dark-minimal.jpg",
+    year: "2024",
+  },
+  {
+    title: "Synthetic Memory",
+    tags: ["TypeScript", "LangChain", "Vector DB"],
+    image: "/abstract-memory-storage-visualization.jpg",
+    year: "2023",
+  },
+  {
+    title: "Echo Protocol",
+    tags: ["Rust", "WebAssembly", "Audio"],
+    image: "/sound-wave-visualization-dark-theme.jpg",
+    year: "2023",
+  },
+]
 
 export function Works() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const { content } = useContent()
-
-  const projects = content.works?.projects || []
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -37,12 +60,8 @@ export function Works() {
         transition={{ duration: 0.8 }}
         className="mb-24"
       >
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">
-          {content.works?.label || "04 — SELECTED WORKS"}
-        </p>
-        <h2 className="font-sans text-3xl md:text-5xl font-light italic">
-          {content.works?.title || "The Distortion Gallery"}
-        </h2>
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">04 — SELECTED WORKS</p>
+        <h2 className="font-sans text-3xl md:text-5xl font-light italic">The Distortion Gallery</h2>
       </motion.div>
 
       {/* Projects List */}
