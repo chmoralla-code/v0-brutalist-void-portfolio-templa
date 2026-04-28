@@ -2,10 +2,19 @@
 
 import type React from "react"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
 
-const projects = [
+interface Project {
+  id?: string
+  title: string
+  tags: string[]
+  image: string
+  year: string
+}
+
+// Fallback projects in case Supabase is not configured
+const fallbackProjects: Project[] = [
   {
     title: "Neural Interface",
     tags: ["Next.js", "OpenAI", "WebGL"],
@@ -34,6 +43,29 @@ const projects = [
 
 export function Works() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [projects, setProjects] = useState<Project[]>(fallbackProjects)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch("/api/projects")
+        if (response.ok) {
+          const data = await response.json()
+          // Only update if we got data from the API
+          if (data && data.length > 0) {
+            setProjects(data)
+          }
+        }
+      } catch (error) {
+        console.warn("Failed to fetch projects from Supabase, using fallback data", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProjects()
+  }, [])
   const containerRef = useRef<HTMLDivElement>(null)
 
   const mouseX = useMotionValue(0)

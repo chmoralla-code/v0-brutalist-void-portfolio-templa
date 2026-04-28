@@ -1,9 +1,9 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, useEffect, useState } from "react"
 import { motion, useScroll, useTransform, useSpring } from "framer-motion"
 
-const statements = [
+const fallbackStatements = [
   "I build products that think alongside humans.",
   "Design systems that adapt and evolve.",
   "Interfaces should feel inevitable.",
@@ -13,10 +13,37 @@ const statements = [
 
 export function About() {
   const containerRef = useRef<HTMLElement>(null)
+  const [statements, setStatements] = useState<string[]>(fallbackStatements)
+  const [loading, setLoading] = useState(true)
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   })
+
+  useEffect(() => {
+    const fetchStatements = async () => {
+      try {
+        const response = await fetch("/api/statements")
+        if (response.ok) {
+          const data = await response.json()
+          // Extract statement text and sort by order
+          if (data && data.length > 0) {
+            const stmts = data
+              .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
+              .map((item: any) => item.statement)
+            setStatements(stmts)
+          }
+        }
+      } catch (error) {
+        console.warn("Failed to fetch statements from Supabase, using fallback data", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchStatements()
+  }, [])
 
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-100%"])
   const smoothX = useSpring(x, { stiffness: 100, damping: 30 })
