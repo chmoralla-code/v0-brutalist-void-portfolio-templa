@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import { motion, useScroll, useTransform, useSpring } from "framer-motion"
+import { useSiteSettings } from "@/hooks/use-site-settings"
 
 const fallbackStatements = [
   "I build products that think alongside humans.",
@@ -14,7 +15,7 @@ const fallbackStatements = [
 export function About() {
   const containerRef = useRef<HTMLElement>(null)
   const [statements, setStatements] = useState<string[]>(fallbackStatements)
-  const [loading, setLoading] = useState(true)
+  const { about } = useSiteSettings()
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -38,7 +39,7 @@ export function About() {
       } catch (error) {
         console.warn("Failed to fetch statements from Supabase, using fallback data", error)
       } finally {
-        setLoading(false)
+        // Keep current statements.
       }
     }
 
@@ -49,7 +50,7 @@ export function About() {
   const smoothX = useSpring(x, { stiffness: 100, damping: 30 })
 
   return (
-    <section ref={containerRef} className="relative py-32 overflow-hidden md:py-0">
+    <section id="about" ref={containerRef} className="relative py-32 overflow-hidden md:py-0">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -58,8 +59,8 @@ export function About() {
         transition={{ duration: 0.8 }}
         className="px-8 md:px-12 mb-0 py-20"
       >
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">03 — PHILOSOPHY</p>
-        <h2 className="font-sans text-3xl md:text-5xl font-light italic">Stream of Consciousness</h2>
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">{about.sectionLabel}</p>
+        <h2 className="font-sans text-3xl md:text-5xl font-light italic">{about.heading}</h2>
       </motion.div>
 
       {/* Horizontal Scroll Container */}

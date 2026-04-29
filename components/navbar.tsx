@@ -2,16 +2,12 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Works", href: "#works" },
-  { label: "Contact", href: "#contact" },
-]
+import { useSiteSettings } from "@/hooks/use-site-settings"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { navbar } = useSiteSettings()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,13 +45,13 @@ export function Navbar() {
             }}
             className="group flex items-center gap-2"
           >
-            <span className="font-mono text-xs tracking-widest text-muted-foreground">PORTFOLIO</span>
+            <span className="font-mono text-xs tracking-widest text-muted-foreground">{navbar.brandText}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:scale-150 transition-transform duration-300" />
           </a>
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
-            {navLinks.map((link, index) => (
+            {navbar.links.map((link, index) => (
               <li key={link.label}>
                 <button
                   onClick={() => scrollToSection(link.href)}
@@ -75,7 +71,7 @@ export function Navbar() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
             </span>
-            <span className="font-mono text-xs tracking-wider text-muted-foreground">AVAILABLE FOR WORK</span>
+            <span className="font-mono text-xs tracking-wider text-muted-foreground">{navbar.statusText}</span>
           </div>
 
           {/* Mobile Menu Button */}
@@ -111,7 +107,7 @@ export function Navbar() {
             className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg md:hidden"
           >
             <nav className="flex flex-col items-center justify-center h-full gap-8">
-              {navLinks.map((link, index) => (
+              {navbar.links.map((link, index) => (
                 <motion.button
                   key={link.label}
                   initial={{ opacity: 0, y: 20 }}
@@ -135,7 +131,7 @@ export function Navbar() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                 </span>
-                <span className="font-mono text-xs tracking-wider text-muted-foreground">AVAILABLE FOR WORK</span>
+                <span className="font-mono text-xs tracking-wider text-muted-foreground">{navbar.statusText}</span>
               </motion.div>
             </nav>
           </motion.div>

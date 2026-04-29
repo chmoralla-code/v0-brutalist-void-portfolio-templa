@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { MathUtils } from "three"
 import type { Mesh, ShaderMaterial } from "three"
 
-function Sphere() {
+function Sphere({ detail }: { detail: number }) {
   const meshRef = useRef<Mesh>(null)
   const materialRef = useRef<ShaderMaterial>(null)
   const { pointer } = useThree()
@@ -116,7 +116,7 @@ function Sphere() {
 
   return (
     <mesh ref={meshRef}>
-      <icosahedronGeometry args={[1.8, 64]} />
+      <icosahedronGeometry args={[1.8, detail]} />
       <shaderMaterial
         ref={materialRef}
         vertexShader={vertexShader}
@@ -131,12 +131,33 @@ function Sphere() {
 
 export function SentientSphere() {
   const [mounted, setMounted] = useState(false)
+  const [canRender3D, setCanRender3D] = useState(false)
+  const [detail, setDetail] = useState(10)
 
   useEffect(() => {
     setMounted(true)
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const isSmallViewport = window.innerWidth < 1024
+    const lowPowerDevice = navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 6
+
+    let hasWebGL = false
+    try {
+      const canvas = document.createElement("canvas")
+      hasWebGL =
+        !!window.WebGLRenderingContext &&
+        (!!canvas.getContext("webgl") || !!canvas.getContext("experimental-webgl"))
+    } catch {
+      hasWebGL = false
+    }
+
+    const useFallback = reduceMotion || isSmallViewport || lowPowerDevice || !hasWebGL
+    setCanRender3D(!useFallback)
+    setDetail(isSmallViewport || lowPowerDevice ? 6 : 10)
   }, [])
 
-  if (!mounted) {
+  if (!mounted || !canRender3D) {
     return (
       <div className="w-full h-full flex items-center justify-center">
         <div className="w-64 h-64 rounded-full border border-white/10 animate-pulse" />
@@ -148,14 +169,14 @@ export function SentientSphere() {
     <Canvas
       camera={{ position: [0, 0, 5], fov: 45 }}
       className="w-full my-0 h-full py-0"
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       gl={{
-        antialias: true,
+        antialias: false,
         alpha: true,
       }}
     >
       <ambientLight intensity={0.5} />
-      <Sphere />
+      <Sphere detail={detail} />
     </Canvas>
   )
 }

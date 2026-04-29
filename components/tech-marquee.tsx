@@ -1,36 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-
-const techItems = [
-  "NEXT.JS",
-  "REACT",
-  "TYPESCRIPT",
-  "PYTHON",
-  "PYTORCH",
-  "LATENCY",
-  "INTUITION",
-  "OPENAI",
-  "EMPATHY",
-  "WEBGL",
-  "NODE.JS",
-  "PRECISION",
-]
-
-const concepts = [
-  "ARCHITECTURE",
-  "SYSTEMS",
-  "INTERFACES",
-  "ALGORITHMS",
-  "EMERGENCE",
-  "COGNITION",
-  "SYNTHESIS",
-  "VELOCITY",
-  "ENTROPY",
-  "FLUX",
-  "AXIOM",
-  "TENSOR",
-]
+import { useSiteSettings } from "@/hooks/use-site-settings"
 
 function MarqueeRow({ items, direction = "left" }: { items: string[]; direction?: "left" | "right" }) {
   const duplicatedItems = [...items, ...items, ...items, ...items]
@@ -69,6 +40,8 @@ function MarqueeRow({ items, direction = "left" }: { items: string[]; direction?
 }
 
 export function TechMarquee() {
+  const { tech } = useSiteSettings()
+
   return (
     <section className="relative py-24 overflow-hidden md:py-32">
       {/* Section Header */}
@@ -79,13 +52,13 @@ export function TechMarquee() {
         transition={{ duration: 0.8 }}
         className="px-8 md:px-12 mb-16"
       >
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">05 — TECHNICAL ARSENAL</p>
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">{tech.sectionLabel}</p>
       </motion.div>
 
       {/* Marquee Rows */}
       <div className="space-y-4">
-        <MarqueeRow items={techItems} direction="left" />
-        <MarqueeRow items={concepts} direction="right" />
+        <MarqueeRow items={tech.primaryItems} direction="left" />
+        <MarqueeRow items={tech.secondaryItems} direction="right" />
       </div>
     </section>
   )

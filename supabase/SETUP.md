@@ -39,6 +39,7 @@ Replace the values with your actual Supabase credentials:
 After deployment, the app will:
 - Fetch projects from the database (instead of hardcoded data)
 - Fetch statements from the database (instead of hardcoded data)
+- Fetch global site settings from the database (navbar, hero, headings, marquee, footer)
 - Automatically use persisted data across redeployments
 
 ## Database Schema
@@ -59,16 +60,25 @@ After deployment, the app will:
 - `created_at`: Auto timestamp
 - `updated_at`: Auto timestamp
 
+### `site_settings` table
+- `id`: Text key (`main`)
+- `data`: JSONB payload containing global editable UI content
+- `created_at`: Auto timestamp
+- `updated_at`: Auto timestamp
+
 ## Editing Content
 
 ### Option 1: Supabase Dashboard
 1. Go to Supabase Dashboard → Data Editor
-2. Click on `projects` or `statements` table
+2. Click on `projects`, `statements`, or `site_settings` table
 3. Click "Insert row" or edit existing rows
 4. Changes appear immediately on your deployed site
 
-### Option 2: Admin Panel (Coming Soon)
-An admin panel will be added to allow web-based editing without accessing Supabase directly.
+### Option 2: Admin Panel
+Open `/admin` on your site and use `ADMIN_SECRET` to update:
+- Projects
+- Statements
+- Global site settings (navbar, hero, section headings, tech marquee, footer)
 
 ## Troubleshooting
 

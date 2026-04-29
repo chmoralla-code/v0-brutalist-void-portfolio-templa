@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
+import { useSiteSettings } from "@/hooks/use-site-settings"
 
 export function Footer() {
   const [time, setTime] = useState("")
   const [isHovered, setIsHovered] = useState(false)
+  const { footer } = useSiteSettings()
 
   useEffect(() => {
     const updateTime = () => {
@@ -24,10 +26,10 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="relative">
+    <footer id="contact" className="relative">
       {/* Main CTA */}
       <motion.a
-        href="mailto:hello@example.com"
+        href={`mailto:${footer.email}`}
         data-cursor-hover
         className="relative block overflow-hidden"
         onMouseEnter={() => setIsHovered(true)}
@@ -51,7 +53,7 @@ export function Footer() {
               }}
               transition={{ duration: 0.3 }}
             >
-              Let's <span className="italic">Collaborate</span>
+              {footer.ctaPrefix} <span className="italic">{footer.ctaAccent}</span>
             </motion.h2>
 
             <motion.div
@@ -72,26 +74,28 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Local Time */}
           <div className="font-mono text-xs tracking-widest text-muted-foreground">
-            <span className="mr-2">LOCAL TIME</span>
+            <span className="mr-2">{footer.localTimeLabel}</span>
             <span className="text-white tabular-nums">{time}</span>
           </div>
 
           {/* Links */}
           <div className="flex gap-8">
-            {["LinkedIn", "GitHub", "Twitter"].map((link) => (
+            {footer.socialLinks.map((link) => (
               <a
-                key={link}
-                href="#"
+                key={link.label}
+                href={link.href}
                 data-cursor-hover
                 className="font-mono text-xs tracking-widest text-muted-foreground hover:text-white transition-colors duration-300"
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </div>
 
           {/* Copyright */}
-          <p className="font-mono text-xs tracking-widest text-muted-foreground">© {new Date().getFullYear()}</p>
+          <p className="font-mono text-xs tracking-widest text-muted-foreground">
+            {footer.copyrightPrefix} {new Date().getFullYear()}
+          </p>
         </div>
       </div>
     </footer>

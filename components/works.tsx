@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
+import { useSiteSettings } from "@/hooks/use-site-settings"
 
 interface Project {
   id?: string
@@ -44,7 +45,7 @@ const fallbackProjects: Project[] = [
 export function Works() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [projects, setProjects] = useState<Project[]>(fallbackProjects)
-  const [loading, setLoading] = useState(true)
+  const { works } = useSiteSettings()
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -60,7 +61,7 @@ export function Works() {
       } catch (error) {
         console.warn("Failed to fetch projects from Supabase, using fallback data", error)
       } finally {
-        setLoading(false)
+        // Keep current projects.
       }
     }
 
@@ -83,7 +84,7 @@ export function Works() {
   }
 
   return (
-    <section className="relative py-32 px-8 md:px-12 md:py-24">
+    <section id="works" className="relative py-32 px-8 md:px-12 md:py-24">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -92,8 +93,8 @@ export function Works() {
         transition={{ duration: 0.8 }}
         className="mb-24"
       >
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">04 — SELECTED WORKS</p>
-        <h2 className="font-sans text-3xl md:text-5xl font-light italic">The Distortion Gallery</h2>
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">{works.sectionLabel}</p>
+        <h2 className="font-sans text-3xl md:text-5xl font-light italic">{works.heading}</h2>
       </motion.div>
 
       {/* Projects List */}
